@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>IKESAKI QUEST • T&D — Palavras Cruzadas Gamificado</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (Títulos arredondados), Barlow Condensed (Chamadas de Quiz) e Nunito (Leitura) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================================
+       IDENTIDADE VISUAL OFICIAL GRUPO IKESAKI — BANDA DESENHADA / CEL-SHADING
+       ========================================================================= */
+    :root {
+      --ikesaki-red: #D90000;
+      --ikesaki-red-bright: #E30613;
+      --ikesaki-red-dark: #8B0000;
+      --ikesaki-black: #1A1A1A;
+      --ikesaki-graphite: #333333;
+      --ikesaki-white: #FFFFFF;
+      --ikesaki-concrete: #F1F3F5;
+      --ikesaki-wood: #E6CCB2;
+      --ikesaki-wood-dark: #D4A373;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--ikesaki-concrete);
+      /* Padrão geométrico sutil arquitetônico de piso/loja Ikesaki */
+      background-image:
+        linear-gradient(to right, rgba(26, 26, 26, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 26, 26, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 20px 20px, rgba(217, 0, 0, 0.04) 2px, transparent 2px);
+      background-size: 36px 36px, 36px 36px, 72px 72px;
+      min-height: 100vh;
+      color: var(--ikesaki-black);
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Header Arquitetônico: Teto Preto Industrial + Luminárias Lineares de LED Cruzadas */
+    .ikesaki-ceiling-header {
+      background-color: var(--ikesaki-black);
+      background-image:
+        repeating-linear-gradient(
+          32deg,
+          transparent 0px,
+          transparent 90px,
+          rgba(255, 255, 255, 0.14) 90px,
+          rgba(255, 255, 255, 0.14) 93px,
+          transparent 93px,
+          transparent 185px
+        ),
+        repeating-linear-gradient(
+          -32deg,
+          transparent 0px,
+          transparent 110px,
+          rgba(255, 255, 255, 0.11) 110px,
+          rgba(255, 255, 255, 0.11) 113px,
+          transparent 113px,
+          transparent 220px
+        );
+      border-bottom: 4px solid var(--ikesaki-black);
+    }
+
+    /* Cards estilo Novela Gráfica Comercial (Contorno Preto + Cel-Shading Duro) */
+    .comic-card {
+      background-color: var(--ikesaki-white);
+      border: 3px solid var(--ikesaki-black);
+      box-shadow: 5px 5px 0 var(--ikesaki-black);
+    }
+
+    .comic-card-sm {
+      border: 2.5px solid var(--ikesaki-black);
+      box-shadow: 3px 3px 0 var(--ikesaki-black);
+    }
+
+    /* Balcão de Madeira Clara (Apoio Arquitetônico Ikesaki) */
+    .wood-counter-panel {
+      background-color: var(--ikesaki-wood);
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(212, 163, 115, 0.22) 0px,
+        rgba(212, 163, 115, 0.22) 4px,
+        transparent 4px,
+        transparent 14px
+      );
+      border: 3px solid var(--ikesaki-black);
+      box-shadow: 5px 5px 0 var(--ikesaki-black);
+    }
+
+    /* =========================================================================
+       TIPOGRAFIA OFICIAL DE GAMIFICAÇÃO IKESAKI
+       ========================================================================= */
+
+    /* Estilo "Quase lá!" — Título Arredondado com Extrusão 3D Vermelha e Borda Preta */
+    .title-comic-feedback {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-weight: 700;
+      color: #FFFFFF;
+      -webkit-text-stroke: 2px #D90000;
+      paint-order: stroke fill;
+      text-shadow:
+        -2px -2px 0 #1A1A1A,
+         2px -2px 0 #1A1A1A,
+        -2px  2px 0 #1A1A1A,
+         2px  2px 0 #1A1A1A,
+         0px  3px 0 #8B0000,
+         0px  5px 0 #8B0000,
+         0px  7px 0 #1A1A1A,
+         3px  7px 0 #1A1A1A;
+      letter-spacing: 0.02em;
+    }
+
+    /* Estilo "Agora a equipe precisa de apoio" — Chamada Condensada Inclinada 3D */
+    .title-quiz-callout {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transform: skewX(-6deg);
+      background-color: var(--ikesaki-red);
+      color: #FFFFFF;
+      border: 2.5px solid #CBD5E1;
+      outline: 2.5px solid var(--ikesaki-black);
+      box-shadow: 4px 4px 0 var(--ikesaki-black);
+      text-shadow: 2px 2px 0 #1A1A1A;
+    }
+
+    /* Estilo Botão/Tag "Importante" — Moldura Dupla Grafite/Preta + Reflexo Glossy */
+    .btn-ikesaki-glossy {
+      position: relative;
+      background: linear-gradient(
+        180deg,
+        #FF3B3B 0%,
+        #E30613 48%,
+        #D90000 50%,
+        #B80000 100%
+      );
+      color: #FFFFFF;
+      border: 2.5px solid var(--ikesaki-black);
+      box-shadow:
+        inset 0 0 0 2px #333333,
+        inset 0 2px 0 2px rgba(255, 255, 255, 0.35),
+        0 4px 0 var(--ikesaki-black);
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-shadow:
+        -1.5px -1.5px 0 #1A1A1A,
+         1.5px -1.5px 0 #1A1A1A,
+        -1.5px  1.5px 0 #1A1A1A,
+         1.5px  1.5px 0 #1A1A1A;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-ikesaki-glossy:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+    .btn-ikesaki-glossy:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow:
+        inset 0 0 0 2px #333333,
+        0 1px 0 var(--ikesaki-black);
+    }
+
+    /* Botão 3D Cel-Shading Secundário (Preto / Branco / Grafite) */
+    .btn-comic {
+      border: 2.5px solid var(--ikesaki-black);
+      box-shadow: 0 4px 0 var(--ikesaki-black);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+    .btn-comic:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ikesaki-black);
+    }
+    .btn-comic:disabled, .btn-ikesaki-glossy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    /* =========================================================================
+       GRADE DE PALAVRAS CRUZADAS — ESTILO IKESAKI CEL-SHADING
+       ========================================================================= */
+    .crossword-grid {
+      display: grid;
+      gap: 4px;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    .cell-wrapper {
+      aspect-ratio: 1 / 1;
+      position: relative;
+    }
+
+    .cell-block {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      background-color: transparent;
+    }
+
+    /* Célula Padrão */
+    .cell-letter {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      border: 2.5px solid #1A1A1A;
+      box-shadow: 0 3px 0 #1A1A1A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: clamp(0.95rem, 3.5vw, 1.4rem);
+      color: #1A1A1A;
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .cell-letter:hover {
+      background-color: #FFF5F5;
+    }
+
+    /* Célula da Palavra Ativa */
+    .cell-word-active {
+      background-color: #FEE2E2;
+      border-color: #D90000;
+      box-shadow: 0 3px 0 #991B1B;
+    }
+
+    /* Célula Focada */
+    .cell-focused {
+      background-color: #D90000 !important;
+      border-color: #1A1A1A !important;
+      box-shadow: 0 3px 0 #1A1A1A !important;
+      color: #FFFFFF !important;
+      transform: scale(1.06);
+      z-index: 10;
+    }
+    .cell-focused .cell-number {
+      color: #FEE2E2 !important;
+    }
+
+    /* Célula de Palavra Concluída */
+    .cell-solved {
+      background-color: #DCFCE7;
+      border-color: #16A34A;
+      box-shadow: 0 3px 0 #15803D;
+      color: #14532D;
+    }
+    .cell-solved.cell-word-active {
+      background-color: #BBF7D0;
+      border-color: #15803D;
+      box-shadow: 0 3px 0 #166534;
+    }
+    .cell-solved.cell-focused {
+      background-color: #16A34A !important;
+      border-color: #1A1A1A !important;
+      box-shadow: 0 3px 0 #1A1A1A !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Estados Temporários de Verificação */
+    .cell-check-correct {
+      background-color: #86EFAC !important;
+      border-color: #1A1A1A !important;
+      color: #14532D !important;
+    }
+    .cell-check-wrong {
+      background-color: #FCA5A5 !important;
+      border-color: #D90000 !important;
+      color: #7F1D1D !important;
+    }
+
+    /* Número da Dica */
+    .cell-number {
+      position: absolute;
+      top: 1px;
+      left: 3px;
+      font-size: clamp(0.52rem, 1.4vw, 0.68rem);
+      font-weight: 900;
+      line-height: 1;
+      color: #333333;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       ANIMAÇÕES
+       ========================================================================= */
+    @keyframes waveBounce {
+      0%   { transform: scale(1); }
+      35%  { transform: scale(1.2) translateY(-4px); background-color: #22C55E; color: #FFFFFF; }
+      65%  { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+    .animate-wave {
+      animation: waveBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shakeError 0.4s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes toastSlideIn {
+      0% { transform: translateX(120%); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    .animate-toast {
+      animation: toastSlideIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes pulseFire {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    .animate-combo {
+      animation: pulseFire 1.15s infinite ease-in-out;
+    }
+
+    @keyframes bulbGlow {
+      0%, 100% { filter: drop-shadow(0 0 2px #FACC15); }
+      50% { filter: drop-shadow(0 0 7px #FACC15); }
+    }
+    .animate-bulb {
+      animation: bulbGlow 2s infinite ease-in-out;
+    }
+
+    /* Scrollbar customizada */
+    .custom-scroll::-webkit-scrollbar {
+      width: 7px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F1F3F5;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #333333;
+      border-radius: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D90000;
+    }
+
+    /* Canvas de Confetes */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body class="pb-12">
+
+  <!-- Canvas para animação de confetes nas cores Ikesaki -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Input invisível para suporte perfeito a teclado virtual em celulares -->
+  <input
+    id="mobile-hidden-input"
+    type="text"
+    inputmode="text"
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="characters"
+    spellcheck="false"
+    aria-label="Digite uma letra"
+    class="fixed -top-24 left-0 w-1 h-1 opacity-0 pointer-events-none"
+  />
+
+  <!-- Container de Notificações Toast -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-3 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ================= HEADER ARQUITETÔNICO IKESAKI ================= -->
+  <header class="ikesaki-ceiling-header sticky top-0 z-30 shadow-lg">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Emblema Circular Oficial Estilizado + Título IKESAKI QUEST • T&D -->
+      <div class="flex items-center gap-3">
+        <!-- SVG Emblema Circular Ikesaki (Círculo Vermelho + Anel/Símbolo "I" estilizado branco + contorno preto) -->
+        <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0">
+          <svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-[2px_2px_0_#000000]" aria-label="Emblema Grupo Ikesaki">
+            <circle cx="32" cy="32" r="29" fill="#D90000" stroke="#1A1A1A" stroke-width="3.5"/>
+            <!-- Realce Cel-Shading -->
+            <path d="M12 24 A22 22 0 0 1 52 24" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4" stroke-linecap="round"/>
+            <!-- Anel interno branco -->
+            <circle cx="32" cy="32" r="21" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+            <!-- Símbolo "I" estilizado -->
+            <path d="M24 20 H40 V25 H35 V39 H40 V44 H24 V39 H29 V25 H24 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-['Barlow_Condensed'] italic font-black text-xl sm:text-2xl tracking-wide text-white leading-none uppercase">
+            IKESAKI <span class="text-[#FF3B3B]">QUEST</span> <span class="text-white/80 font-extrabold text-base sm:text-lg">• T&amp;D</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs font-extrabold text-slate-300 tracking-wider uppercase mt-0.5">
+            Ecossistema de Beleza &amp; Treinamento
+          </p>
+        </div>
+      </div>
+
+      <!-- Barra de XP e Carreira T&D -->
+      <div class="flex-1 min-w-[200px] max-w-xs bg-[#262626] rounded-2xl px-3.5 py-2 border-2 border-[#404040] shadow-[3px_3px_0_#000000]">
+        <div class="flex items-center justify-between text-xs font-extrabold mb-1 gap-2">
+          <span class="text-white flex items-center gap-1 truncate">
+            <span>⭐</span>
+            <span id="player-level-label">Nível 1 • Aprendiz Ikesaki</span>
+          </span>
+          <span id="player-xp-text" class="text-[#FACC15] shrink-0">0 / 200 XP</span>
+        </div>
+        <div class="w-full h-3 bg-[#1A1A1A] rounded-full overflow-hidden border border-[#525252]">
+          <div id="player-xp-bar" class="h-full bg-gradient-to-r from-[#D90000] via-[#FF3B3B] to-[#FACC15] rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Status: Combo, Moedas, Botões -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Combo Badge -->
+        <div id="combo-badge" class="hidden items-center gap-1 bg-[#FACC15] text-[#1A1A1A] px-2.5 py-1.5 rounded-xl font-black text-xs sm:text-sm border-2 border-[#1A1A1A] shadow-[2px_2px_0_#000000] animate-combo">
+          <span>🔥</span>
+          <span id="combo-text">x1</span>
+        </div>
+
+        <!-- Moedas -->
+        <div class="flex items-center gap-1.5 bg-white text-[#1A1A1A] px-3 py-1.5 rounded-xl font-black text-sm border-2 border-[#1A1A1A] shadow-[2px_2px_0_#000000]" title="Suas Moedas T&D">
+          <span class="text-base">🪙</span>
+          <span id="coins-display">50</span>
+        </div>
+
+        <!-- Botão Conquistas (Estilo Importante Glossy) -->
+        <button id="btn-achievements" class="btn-ikesaki-glossy px-3 py-1.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5" title="Ver Conquistas">
+          <span>🏆</span>
+          <span class="hidden sm:inline">Conquistas</span>
+          <span id="achievements-count" class="bg-[#1A1A1A] text-white text-[11px] px-1.5 py-0.5 rounded-md border border-white/40" style="text-shadow:none;">0/6</span>
+        </button>
+
+        <!-- Botão Som -->
+        <button id="btn-sound" class="btn-comic bg-white hover:bg-slate-100 text-[#1A1A1A] p-2 rounded-xl text-base leading-none" title="Ativar/Desativar Som">
+          🔊
+        </button>
+
+        <!-- Botão Reset -->
+        <button id="btn-reset-open" class="btn-comic bg-[#333333] hover:bg-[#444444] text-white p-2 rounded-xl text-base leading-none" title="Reiniciar Progresso">
+          🔄
+        </button>
+      </div>
+    </div>
+    <!-- Faixa Inferior Vermelha Institucional Ikesaki -->
+    <div class="h-2.5 w-full bg-[#D90000] border-t-2 border-[#1A1A1A]"></div>
+  </header>
+
+  <!-- ================= SELETOR DE MUNDOS DA BELEZA & PROGRESSO ================= -->
+  <section class="max-w-6xl mx-auto px-3 sm:px-6 mt-5">
+    <div class="comic-card rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      
+      <!-- Botões das Fases (Mundos da Beleza) -->
+      <div id="stage-selector" class="flex flex-wrap gap-2.5">
+        <!-- Preenchido via JS -->
+      </div>
+
+      <!-- Progresso da Fase + Cronômetro -->
+      <div class="flex items-center gap-3.5 flex-1 md:max-w-sm justify-end">
+        <div class="flex-1">
+          <div class="flex justify-between text-xs font-black text-[#1A1A1A] mb-1 uppercase tracking-wide">
+            <span>Progresso do Mundo</span>
+            <span id="stage-progress-text" class="text-[#D90000]">0 / 9 palavras</span>
+          </div>
+          <div class="w-full h-3.5 bg-[#F1F3F5] rounded-full overflow-hidden border-2 border-[#1A1A1A]">
+            <div id="stage-progress-bar" class="h-full bg-[#D90000] transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Cronômetro -->
+        <div class="bg-[#1A1A1A] text-white border-2 border-[#1A1A1A] rounded-xl px-3 py-1.5 flex items-center gap-1.5 font-black text-sm shrink-0 shadow-[2px_2px_0_#D90000]">
+          <span>⏱️</span>
+          <span id="timer-display" class="tabular-nums">00:00</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ÁREA PRINCIPAL DO JOGO ================= -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- COLUNA ESQUERDA: Avatar + Dica Ativa + Grade + Balcão de Power-ups -->
+    <div class="lg:col-span-7 flex flex-col gap-5">
+
+      <!-- Card de Orientação T&D: Avatar Conceitual Minimalista Ikesaki + Banner de Dica Ativa -->
+      <div class="comic-card rounded-2xl p-3.5 sm:p-4 bg-white flex flex-col sm:flex-row items-center gap-4">
+        
+        <!-- Avatar Conceitual Minimalista Ikesaki (SVG Inline — Traço Preto + Cel-Shading) -->
+        <div class="shrink-0 flex flex-col items-center">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#F1F3F5] border-[2.5px] border-[#1A1A1A] shadow-[3px_3px_0_#1A1A1A] overflow-hidden flex items-end justify-center relative">
+            <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Avatar Conceitual Minimalista Ikesaki">
+              <!-- Lâmpada Amarela Brilhante (único ponto de cor de destaque) -->
+              <g class="animate-bulb">
+                <!-- Raios de ideia -->
+                <line x1="94" y1="12" x2="94" y2="5" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="108" y1="18" x2="114" y2="14" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="80" y1="18" x2="74" y2="14" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="111" y1="30" x2="117" y2="31" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Bulbo amarelo -->
+                <path d="M94 17 C86 17 81 23 81 30 C81 35 85 38 87 42 H101 C103 38 107 35 107 30 C107 23 102 17 94 17 Z" fill="#FACC15" stroke="#1A1A1A" stroke-width="2.6" stroke-linejoin="round"/>
+                <!-- Brilho branco na lâmpada -->
+                <path d="M87 24 C86 26 86 29 87 31" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Base metálica -->
+                <rect x="88.5" y="42" width="11" height="6" rx="1.5" fill="#94A3B8" stroke="#1A1A1A" stroke-width="2.2"/>
+                <path d="M90.5 48 H97.5 L96 51 H92 Z" fill="#333333" stroke="#1A1A1A" stroke-width="2"/>
+              </g>
+
+              <!-- Tronco: Camisa Polo Vermelha Oficial Ikesaki (#D90000) -->
+              <path d="M18 122 C20 92 28 80 48 78 H64 C84 80 92 92 94 122 Z" fill="#D90000" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Sombra Cel-Shading na Polo -->
+              <path d="M74 82 C85 88 90 100 92 122 H80 C79 104 76 92 70 84 Z" fill="#A80000"/>
+              <!-- Gola da Polo -->
+              <path d="M44 77 L56 91 L68 77 L62 74 H50 Z" fill="#B80000" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M44 77 L52 87 L42 90 Z" fill="#D90000" stroke="#1A1A1A" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M68 77 L60 87 L70 90 Z" fill="#D90000" stroke="#1A1A1A" stroke-width="2.3" stroke-linejoin="round"/>
+
+              <!-- Emblema Circular Branco no Peito Esquerdo -->
+              <circle cx="72" cy="99" r="5.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8"/>
+              <rect x="70.7" y="96.2" width="2.6" height="5.6" fill="#D90000"/>
+
+              <!-- Cordão Vermelho e Crachá Oficial Dividido Diagonalmente -->
+              <path d="M47 81 L56 104 L65 81" fill="none" stroke="#8B0000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M47 81 L56 104 L65 81" fill="none" stroke="#E30613" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>
+              <!-- Crachá Oficial -->
+              <g transform="translate(47, 102)">
+                <rect x="0" y="0" width="18" height="14" rx="2" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+                <!-- Metade esquerda vermelha diagonal -->
+                <path d="M1 1 H11 L7 13 H1 Z" fill="#D90000"/>
+                <!-- Faixa diagonal vermelha -->
+                <line x1="13" y1="1" x2="9" y2="13" stroke="#D90000" stroke-width="1.4"/>
+                <rect x="0" y="0" width="18" height="14" rx="2" fill="none" stroke="#1A1A1A" stroke-width="1.8"/>
+              </g>
+
+              <!-- Pescoço Branco com Sombra Cel-Shading -->
+              <path d="M49 69 V80 C49 84 63 84 63 80 V69 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.8"/>
+              <path d="M49 71 C53 76 59 76 63 71 V76 C59 79 53 79 49 76 Z" fill="#CBD5E1"/>
+
+              <!-- Cabeça Minimalista (Pele Branca + Rosto Liso sem nariz e sem boca) -->
+              <ellipse cx="56" cy="52" rx="19" ry="22" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
+              <!-- Sombra Cel-Shading lateral no rosto -->
+              <path d="M67 35 C74 44 74 60 64 70 C72 64 75 56 75 50 C75 43 72 38 67 35 Z" fill="#E2E8F0"/>
+              <!-- Olhos fechados em traço curvo simples (postura reflexiva/ideia) -->
+              <path d="M45 52 Q49 48.5 53 52" fill="none" stroke="#1A1A1A" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M59 52 Q63 48.5 67 52" fill="none" stroke="#1A1A1A" stroke-width="2.6" stroke-linecap="round"/>
+
+              <!-- Cabelo Volumoso Branco com Sombra Cinza-Claro (Cel-Shading) -->
+              <path d="M35 49 C32 34 40 20 56 19 C71 18 81 28 77 48 C74 40 69 36 62 35 C54 34 45 38 35 49 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M58 21 C69 22 76 31 75 44 C72 37 66 34 60 33 C65 29 64 24 58 21 Z" fill="#CBD5E1"/>
+              <!-- Topete estilizado -->
+              <path d="M44 25 C49 21 57 22 61 26" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="mt-1.5 bg-[#1A1A1A] text-white text-[10px] font-black uppercase px-2 py-0.5 rounded-md tracking-wider">
+            Guia T&amp;D
+          </span>
+        </div>
+
+        <!-- Conteúdo da Dica Ativa + Frase de Incentivo -->
+        <div class="flex-1 w-full flex flex-col gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- Chamada estilo "Agora a equipe precisa de apoio" -->
+            <div class="flex items-center gap-2">
+              <span id="active-clue-badge" class="title-quiz-callout px-3 py-0.5 rounded-md text-sm sm:text-base">
+                1 →
+              </span>
+              <span id="avatar-speech-text" class="text-xs font-extrabold text-[#333333] bg-[#F1F3F5] border-2 border-[#1A1A1A] rounded-xl px-2.5 py-1">
+                💬 "Foco total! Vamos dominar os Mundos da Beleza!"
+              </span>
+            </div>
+            <button id="btn-toggle-dir" class="btn-comic bg-[#1A1A1A] hover:bg-[#333333] text-white px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wide shrink-0" title="Alternar Direção (Horizontal / Vertical)">
+              ⇄ Direção
+            </button>
+          </div>
+
+          <!-- Texto da Dica Ativa -->
+          <div class="bg-[#FFF5F5] border-2 border-[#1A1A1A] rounded-xl p-3 shadow-[2px_2px_0_#D90000]">
+            <p id="active-clue-text" class="font-extrabold text-sm sm:text-base text-[#1A1A1A] leading-snug">
+              Clique em uma célula para começar a jogar!
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Card da Grade de Palavras Cruzadas -->
+      <div class="comic-card rounded-2xl p-3 sm:p-6 flex flex-col items-center relative overflow-hidden">
+        <!-- Faixa decorativa no topo da grade (estilo testeira de gôndola Ikesaki) -->
+        <div class="w-full flex items-center justify-between mb-4 pb-2 border-b-2 border-[#1A1A1A]">
+          <span id="grid-stage-title" class="font-['Barlow_Condensed'] italic font-black text-lg sm:text-xl uppercase tracking-wide text-[#D90000]">
+            MUNDO DOS CABELOS &amp; COLORAÇÃO
+          </span>
+          <span class="bg-[#1A1A1A] text-white text-[10px] sm:text-xs font-black px-2.5 py-1 rounded-lg uppercase tracking-wider">
+            GRADE T&amp;D
+          </span>
+        </div>
+
+        <div id="crossword-grid" class="crossword-grid" role="grid" aria-label="Grade de Palavras Cruzadas Ikesaki">
+          <!-- Células geradas via JS -->
+        </div>
+
+        <!-- Dica rápida de controles -->
+        <p class="mt-4 text-xs font-bold text-[#333333] bg-[#F1F3F5] border-2 border-[#1A1A1A] rounded-xl px-3 py-1.5 text-center">
+          💡 Toque duas vezes no cruzamento para alternar <strong>H / V</strong> • Use <strong>Setas</strong> ou <strong>Backspace</strong>
+        </p>
+      </div>
+
+      <!-- Balcão de Madeira Clara: Barra de Power-ups (Botões Estilo "Importante" Glossy) -->
+      <div class="wood-counter-panel rounded-2xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-['Barlow_Condensed'] italic font-black text-lg text-[#1A1A1A] uppercase tracking-wide flex items-center gap-1.5">
+            <span class="bg-[#D90000] text-white px-2 py-0.5 rounded-md border-2 border-[#1A1A1A] not-italic text-xs">⚡ APOIO</span>
+            Power-ups de Consultoria
+          </h2>
+          <span class="text-xs font-black text-[#1A1A1A] bg-white/80 px-2.5 py-0.5 rounded-lg border-2 border-[#1A1A1A]">
+            Use moedas para receber suporte
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- Power-up: Revelar Letra -->
+          <button id="pu-reveal-letter" class="btn-ikesaki-glossy rounded-xl p-3 text-xs sm:text-sm flex items-center justify-between sm:flex-col sm:gap-1.5">
+            <span class="flex items-center gap-1.5"><span>🔎</span> Revelar Letra</span>
+            <span class="bg-[#1A1A1A] text-[#FACC15] px-2.5 py-0.5 rounded-md text-xs font-black border border-white/30" style="text-shadow:none;">🪙 15</span>
+          </button>
+
+          <!-- Power-up: Verificar Palavra -->
+          <button id="pu-check-word" class="btn-ikesaki-glossy rounded-xl p-3 text-xs sm:text-sm flex items-center justify-between sm:flex-col sm:gap-1.5">
+            <span class="flex items-center gap-1.5"><span>✅</span> Verificar Palavra</span>
+            <span class="bg-[#1A1A1A] text-[#FACC15] px-2.5 py-0.5 rounded-md text-xs font-black border border-white/30" style="text-shadow:none;">🪙 10</span>
+          </button>
+
+          <!-- Power-up: Revelar Palavra -->
+          <button id="pu-reveal-word" class="btn-ikesaki-glossy rounded-xl p-3 text-xs sm:text-sm flex items-center justify-between sm:flex-col sm:gap-1.5">
+            <span class="flex items-center gap-1.5"><span>✨</span> Revelar Palavra</span>
+            <span class="bg-[#1A1A1A] text-[#FACC15] px-2.5 py-0.5 rounded-md text-xs font-black border border-white/30" style="text-shadow:none;">🪙 40</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COLUNA DIREITA: Listas de Dicas (Horizontais e Verticais) -->
+    <div class="lg:col-span-5 comic-card rounded-2xl p-4 sm:p-5 flex flex-col gap-5 lg:max-h-[820px]">
+      
+      <!-- Horizontais -->
+      <div class="flex-1 flex flex-col min-h-0">
+        <div class="flex items-center justify-between pb-2 mb-2.5 border-b-[3px] border-[#1A1A1A]">
+          <h3 class="font-['Barlow_Condensed'] italic font-black text-lg text-[#1A1A1A] uppercase tracking-wider flex items-center gap-2">
+            <span class="bg-[#D90000] text-white px-2 py-0.5 rounded-md border-2 border-[#1A1A1A] not-italic text-xs">→</span>
+            Horizontais
+          </h3>
+        </div>
+        <ul id="clues-horizontal" class="space-y-2 overflow-y-auto custom-scroll pr-1 max-h-64 lg:max-h-80">
+          <!-- Dicas geradas via JS -->
+        </ul>
+      </div>
+
+      <!-- Verticais -->
+      <div class="flex-1 flex flex-col min-h-0">
+        <div class="flex items-center justify-between pb-2 mb-2.5 border-b-[3px] border-[#1A1A1A]">
+          <h3 class="font-['Barlow_Condensed'] italic font-black text-lg text-[#1A1A1A] uppercase tracking-wider flex items-center gap-2">
+            <span class="bg-[#1A1A1A] text-white px-2 py-0.5 rounded-md border-2 border-[#1A1A1A] not-italic text-xs">↓</span>
+            Verticais
+          </h3>
+        </div>
+        <ul id="clues-vertical" class="space-y-2 overflow-y-auto custom-scroll pr-1 max-h-64 lg:max-h-80">
+          <!-- Dicas geradas via JS -->
+        </ul>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ================= MODAL DE VITÓRIA DA FASE ================= -->
+  <div id="victory-modal" class="fixed inset-0 z-50 bg-[#1A1A1A]/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="comic-card rounded-3xl max-w-md w-full p-6 sm:p-7 text-center animate-pop bg-white relative overflow-hidden">
+      <!-- Faixa superior vermelha -->
+      <div class="absolute top-0 left-0 right-0 h-3 bg-[#D90000] border-b-2 border-[#1A1A1A]"></div>
+
+      <!-- Avatar Celebrando -->
+      <div class="w-24 h-24 mx-auto mt-2 mb-2 rounded-2xl bg-[#F1F3F5] border-[3px] border-[#1A1A1A] shadow-[4px_4px_0_#D90000] overflow-hidden flex items-end justify-center">
+        <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Avatar Ikesaki Comemorando">
+          <g class="animate-bulb">
+            <line x1="94" y1="12" x2="94" y2="5" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="108" y1="18" x2="114" y2="14" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="80" y1="18" x2="74" y2="14" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M94 17 C86 17 81 23 81 30 C81 35 85 38 87 42 H101 C103 38 107 35 107 30 C107 23 102 17 94 17 Z" fill="#FACC15" stroke="#1A1A1A" stroke-width="2.6" stroke-linejoin="round"/>
+            <rect x="88.5" y="42" width="11" height="6" rx="1.5" fill="#94A3B8" stroke="#1A1A1A" stroke-width="2.2"/>
+          </g>
+          <path d="M18 122 C20 92 28 80 48 78 H64 C84 80 92 92 94 122 Z" fill="#D90000" stroke="#1A1A1A" stroke-width="3"/>
+          <path d="M74 82 C85 88 90 100 92 122 H80 C79 104 76 92 70 84 Z" fill="#A80000"/>
+          <circle cx="72" cy="99" r="5.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8"/>
+          <rect x="70.7" y="96.2" width="2.6" height="5.6" fill="#D90000"/>
+          <path d="M47 81 L56 104 L65 81" fill="none" stroke="#8B0000" stroke-width="3.5"/>
+          <g transform="translate(47, 102)">
+            <rect x="0" y="0" width="18" height="14" rx="2" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8"/>
+            <path d="M1 1 H11 L7 13 H1 Z" fill="#D90000"/>
+          </g>
+          <path d="M49 69 V80 C49 84 63 84 63 80 V69 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.8"/>
+          <ellipse cx="56" cy="52" rx="19" ry="22" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
+          <path d="M67 35 C74 44 74 60 64 70 C72 64 75 56 75 50 C75 43 72 38 67 35 Z" fill="#E2E8F0"/>
+          <!-- Olhos curvos felizes -->
+          <path d="M45 53 Q49 47 53 53" fill="none" stroke="#1A1A1A" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M59 53 Q63 47 67 53" fill="none" stroke="#1A1A1A" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M35 49 C32 34 40 20 56 19 C71 18 81 28 77 48 C74 40 69 36 62 35 C54 34 45 38 35 49 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
+          <path d="M58 21 C69 22 76 31 75 44 C72 37 66 34 60 33 C65 29 64 24 58 21 Z" fill="#CBD5E1"/>
+        </svg>
+      </div>
+
+      <!-- Título Estilo "Quase lá!" -->
+      <h2 class="title-comic-feedback text-3xl sm:text-4xl mt-1">Mandou Bem!</h2>
+      <p id="victory-stage-name" class="text-sm font-black text-[#D90000] uppercase tracking-wide mt-2">
+        Mundo dos Cabelos &amp; Coloração
+      </p>
+      <p class="text-xs font-bold text-[#333333] mt-1 mb-5">
+        "Excelente consultoria! Você domina esse Mundo da Beleza!"
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 mb-6">
+        <div class="bg-[#F1F3F5] border-2 border-[#1A1A1A] shadow-[3px_3px_0_#1A1A1A] rounded-xl p-3">
+          <p class="text-[11px] font-black text-[#333333] uppercase">XP Ganho</p>
+          <p id="victory-xp" class="text-xl font-black text-[#D90000]">+180 XP</p>
+        </div>
+        <div class="bg-[#FEF9C3] border-2 border-[#1A1A1A] shadow-[3px_3px_0_#1A1A1A] rounded-xl p-3">
+          <p class="text-[11px] font-black text-[#333333] uppercase">Moedas</p>
+          <p id="victory-coins" class="text-xl font-black text-[#1A1A1A]">+50 🪙</p>
+        </div>
+        <div class="bg-[#DCFCE7] border-2 border-[#1A1A1A] shadow-[3px_3px_0_#1A1A1A] rounded-xl p-3">
+          <p class="text-[11px] font-black text-[#14532D] uppercase">Tempo</p>
+          <p id="victory-time" class="text-xl font-black text-[#14532D]">01:24</p>
+        </div>
+        <div class="bg-[#1A1A1A] border-2 border-[#1A1A1A] shadow-[3px_3px_0_#D90000] rounded-xl p-3">
+          <p class="text-[11px] font-black text-slate-300 uppercase">Bônus Veloc.</p>
+          <p id="victory-speed-bonus" class="text-xl font-black text-[#FACC15]">+90 XP</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button id="btn-victory-close" class="btn-comic flex-1 bg-white hover:bg-slate-100 text-[#1A1A1A] font-black py-3 rounded-xl uppercase text-sm">
+          Ver Grade
+        </button>
+        <button id="btn-victory-next" class="btn-ikesaki-glossy flex-1 py-3 rounded-xl text-sm">
+          Próximo Mundo →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DE CONQUISTAS ================= -->
+  <div id="achievements-modal" class="fixed inset-0 z-50 bg-[#1A1A1A]/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="comic-card rounded-3xl max-w-lg w-full p-6 animate-pop max-h-[85vh] flex flex-col bg-white">
+      <div class="flex items-center justify-between pb-3 border-b-[3px] border-[#1A1A1A]">
+        <h2 class="font-['Barlow_Condensed'] italic font-black text-2xl text-[#1A1A1A] uppercase flex items-center gap-2">
+          <span>🏆</span> Conquistas T&amp;D Ikesaki
+        </h2>
+        <button id="btn-close-achievements" class="btn-comic w-9 h-9 rounded-xl bg-[#D90000] text-white font-black flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+      <div id="achievements-list" class="mt-4 space-y-3 overflow-y-auto custom-scroll pr-1">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DE CONFIRMAÇÃO DE RESET ================= -->
+  <div id="reset-modal" class="fixed inset-0 z-50 bg-[#1A1A1A]/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="comic-card rounded-3xl max-w-sm w-full p-6 text-center animate-pop bg-white">
+      <div class="inline-block bg-[#FACC15] border-[2.5px] border-[#1A1A1A] shadow-[3px_3px_0_#1A1A1A] rounded-2xl px-4 py-2 text-3xl mb-3">
+        ⚠️
+      </div>
+      <h2 class="font-['Barlow_Condensed'] italic font-black text-2xl text-[#1A1A1A] uppercase">
+        Reiniciar Progresso?
+      </h2>
+      <p class="text-sm font-bold text-[#333333] mt-2 mb-6">
+        Todo o seu XP de carreira, moedas, conquistas e palavras preenchidas nos Mundos da Beleza serão apagados.
+      </p>
+      <div class="flex gap-3">
+        <button id="btn-reset-cancel" class="btn-comic flex-1 bg-white hover:bg-slate-100 text-[#1A1A1A] font-black py-2.5 rounded-xl uppercase text-sm">
+          Cancelar
+        </button>
+        <button id="btn-reset-confirm" class="btn-ikesaki-glossy flex-1 py-2.5 rounded-xl text-sm">
+          Reiniciar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LÓGICA DO JOGO (JAVASCRIPT PURO) ================= -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. FASES TEMÁTICAS: MUNDOS DA BELEZA & CULTURA IKESAKI (VERIFICADAS)
+     * =========================================================================
+     */
+    const STAGES = [
+      {
+        id: 'cabelos',
+        name: 'Mundo dos Cabelos & Coloração',
+        icon: '💇‍♀️',
+        rows: 11,
+        cols: 10,
+        words: [
+          { id: 'c_coloracao', word: 'COLORACAO', dir: 'H', row: 2, col: 0, clue: 'Setor especializado em tinturas, mechas e transformação capilar.' },
+          { id: 'c_pente',     word: 'PENTE',     dir: 'H', row: 4, col: 5, clue: 'Acessório essencial para desembaraçar e dividir mechas no salão.' },
+          { id: 'c_fios',      word: 'FIOS',      dir: 'H', row: 6, col: 3, clue: 'Estrutura capilar que recebe hidratação, nutrição e reconstrução.' },
+          { id: 'c_tintura',   word: 'TINTURA',   dir: 'H', row: 8, col: 1, clue: 'Produto aplicado com pincel e cumbuca para mudar a cor do cabelo.' },
+          { id: 'c_salao',     word: 'SALAO',     dir: 'V', row: 0, col: 2, clue: 'Ambiente profissional parceiro atendido pelos consultores Ikesaki.' },
+          { id: 'c_shampoo',   word: 'SHAMPOO',   dir: 'V', row: 0, col: 5, clue: 'Primeiro passo da lavagem para higienizar o couro cabeludo.' },
+          { id: 'c_corte',     word: 'CORTE',     dir: 'V', row: 1, col: 8, clue: 'Técnica realizada com tesoura ou máquina para dar forma ao visual.' },
+          { id: 'c_cabelo',    word: 'CABELO',    dir: 'V', row: 2, col: 0, clue: 'Um dos maiores Mundos da Beleza nas lojas Ikesaki.' },
+          { id: 'c_serum',     word: 'SERUM',     dir: 'V', row: 6, col: 6, clue: 'Finalizador concentrado que dá brilho e controla o frizz.' }
+        ]
+      },
+      {
+        id: 'eletricos',
+        name: 'Mundo dos Elétricos & Maquiagem',
+        icon: '⚡',
+        rows: 10,
+        cols: 10,
+        words: [
+          { id: 'e_secador', word: 'SECADOR', dir: 'H', row: 2, col: 0, clue: 'Equipamento indispensável do Mundo dos Elétricos para modelar com calor.' },
+          { id: 'e_batom',   word: 'BATOM',   dir: 'H', row: 4, col: 5, clue: 'Item clássico da maquiagem usado para colorir e hidratar os lábios.' },
+          { id: 'e_laca',    word: 'LACA',    dir: 'H', row: 6, col: 2, clue: 'Spray fixador usado para manter penteados estruturados por horas.' },
+          { id: 'e_primer',  word: 'PRIMER',  dir: 'H', row: 8, col: 4, clue: 'Produto que prepara a pele e aumenta a durabilidade da maquiagem.' },
+          { id: 'e_base',    word: 'BASE',    dir: 'V', row: 0, col: 0, clue: 'Cosmético que uniformiza o tom da pele no preparo da make.' },
+          { id: 'e_prancha', word: 'PRANCHA', dir: 'V', row: 0, col: 3, clue: 'Ferramenta térmica usada para alisar ou criar ondas nos fios.' },
+          { id: 'e_sombra',  word: 'SOMBRA',  dir: 'V', row: 1, col: 5, clue: 'Pigmento em paleta usado para destacar e esfumar os olhos.' },
+          { id: 'e_motor',   word: 'MOTOR',   dir: 'V', row: 4, col: 9, clue: 'Componente interno que define a potência de secadores e máquinas.' },
+          { id: 'e_lixa',    word: 'LIXA',    dir: 'V', row: 6, col: 2, clue: 'Acessório usado para dar formato e acabamento às unhas.' }
+        ]
+      },
+      {
+        id: 'cultura',
+        name: 'Cultura Ikesaki & Unhas/Estética',
+        icon: '💅',
+        rows: 10,
+        cols: 10,
+        words: [
+          { id: 'i_ikesaki',  word: 'IKESAKI',  dir: 'H', row: 2, col: 0, clue: 'A hiperloja referência em beleza profissional e varejo no Brasil.' },
+          { id: 'i_aroma',    word: 'AROMA',    dir: 'H', row: 5, col: 4, clue: 'Fragrância marcante presente no setor de perfumaria e banho.' },
+          { id: 'i_polo',     word: 'POLO',     dir: 'H', row: 6, col: 0, clue: 'Camisa vermelha oficial com emblema branco usada pelos atendentes.' },
+          { id: 'i_estetica', word: 'ESTETICA', dir: 'H', row: 8, col: 2, clue: 'Mundo dedicado aos cuidados faciais, corporais e depilação.' },
+          { id: 'i_cracha',   word: 'CRACHA',   dir: 'V', row: 0, col: 4, clue: 'Identificação oficial no cordão vermelho com divisão diagonal.' },
+          { id: 'i_brilho',   word: 'BRILHO',   dir: 'V', row: 0, col: 6, clue: 'Acabamento luminoso desejado tanto nos fios quanto na esmaltação.' },
+          { id: 'i_esmalte',  word: 'ESMALTE',  dir: 'V', row: 2, col: 2, clue: 'Protagonista dos expositores escalonados do Mundo das Unhas.' },
+          { id: 'i_pele',     word: 'PELE',     dir: 'V', row: 6, col: 0, clue: 'Foco principal dos dermocosméticos e rotinas de skincare.' },
+          { id: 'i_spa',      word: 'SPA',      dir: 'V', row: 6, col: 9, clue: 'Conceito de bem-estar e relaxamento presente em tratamentos corporais.' }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. GAMIFICAÇÃO T&D: CARREIRA IKESAKI, CONQUISTAS E FRASES DO AVATAR
+     * =========================================================================
+     */
+    const LEVELS = [
+      { level: 1, title: 'Aprendiz Ikesaki', minXp: 0 },
+      { level: 2, title: 'Atendente',        minXp: 200 },
+      { level: 3, title: 'Consultor',        minXp: 500 },
+      { level: 4, title: 'Especialista',     minXp: 900 },
+      { level: 5, title: 'Mestre da Beleza', minXp: 1400 }
+    ];
+
+    const ACHIEVEMENTS = [
+      { id: 'first_word',   icon: '🌟', title: 'Primeiro Atendimento',    desc: 'Complete sua primeira palavra cruzada no T&D Ikesaki.' },
+      { id: 'combo_3',      icon: '🔥', title: 'Especialista em Chamas!', desc: 'Alcance um Combo x3 acertando palavras seguidas.' },
+      { id: 'no_hints',     icon: '🧠', title: 'Domínio Técnico',         desc: 'Conclua um Mundo da Beleza sem usar Power-ups.' },
+      { id: 'speed_runner', icon: '⚡', title: 'Atendimento Express',     desc: 'Conclua uma fase inteira em menos de 2 minutos.' },
+      { id: 'rich_player',  icon: '🪙', title: 'Destaque de Loja',        desc: 'Acumule 100 ou mais moedas virtuais no ecossistema.' },
+      { id: 'master_all',   icon: '👑', title: 'Mestre dos Mundos',       desc: 'Complete todas as 3 fases temáticas do Grupo Ikesaki.' }
+    ];
+
+    const AVATAR_QUOTES = {
+      start: [
+        '💬 "Foco total! Vamos dominar os Mundos da Beleza!"',
+        '💬 "Dica T&D: observe os cruzamentos para ganhar velocidade!"',
+        '💬 "A equipe conta com seu conhecimento técnico!"'
+      ],
+      success: [
+        '💬 "Isso aí! Consultoria de alto nível!"',
+        '💬 "Perfeito! Você brilhou nesse setor!"',
+        '💬 "Excelente! Continue nesse ritmo de Especialista!"'
+      ],
+      error: [
+        '💬 "Quase lá! Revise as letras e tente novamente!"',
+        '💬 "Sem pressa! Use o Power-up Verificar se precisar de apoio."'
+      ]
+    };
+
+    const STORAGE_KEY = 'ikesaki_quest_save_v1';
+
+    /**
+     * =========================================================================
+     * 3. MOTOR DE ÁUDIO (WEB AUDIO API — SEM ARQUIVOS EXTERNOS)
+     * =========================================================================
+     */
+    const SoundFX = {
+      ctx: null,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        } catch (e) {}
+      },
+      playTone(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
+        if (!state.soundEnabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(volume, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {}
+      },
+      key() {
+        this.playTone(540, 0.055, 'triangle', 0.08);
+      },
+      select() {
+        this.playTone(420, 0.04, 'sine', 0.06);
+      },
+      wordComplete() {
+        this.playTone(523.25, 0.12, 'triangle', 0.14, 0);
+        this.playTone(659.25, 0.12, 'triangle', 0.14, 0.07);
+        this.playTone(783.99, 0.15, 'triangle', 0.14, 0.14);
+        this.playTone(1046.5, 0.25, 'sine',     0.15, 0.21);
+      },
+      error() {
+        this.playTone(210, 0.14, 'sawtooth', 0.08, 0);
+        this.playTone(165, 0.19, 'sawtooth', 0.08, 0.1);
+      },
+      powerup() {
+        this.playTone(620, 0.08, 'sine', 0.1, 0);
+        this.playTone(900, 0.14, 'sine', 0.12, 0.07);
+      },
+      achievement() {
+        this.playTone(587.33, 0.12, 'triangle', 0.15, 0);
+        this.playTone(880.00, 0.12, 'triangle', 0.15, 0.1);
+        this.playTone(1174.6, 0.30, 'sine',     0.16, 0.2);
+      },
+      victory() {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+        const times = [0, 0.1, 0.2, 0.32, 0.48, 0.58];
+        notes.forEach((n, i) => this.playTone(n, 0.22, 'triangle', 0.15, times[i]));
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 4. ESTADO GLOBAL E PERSISTÊNCIA (LOCALSTORAGE)
+     * =========================================================================
+     */
+    function createDefaultState() {
+      return {
+        xp: 0,
+        coins: 50,
+        combo: 0,
+        soundEnabled: true,
+        currentStageIndex: 0,
+        completedStages: [],
+        unlockedAchievements: [],
+        stageProgress: {}
+      };
+    }
+
+    let state = createDefaultState();
+
+    // Estado volátil da sessão atual
+    let currentGridMap = {};
+    let activeCell = null;
+    let activeDir = 'H';
+    let activeWordId = null;
+    let timerInterval = null;
+    let isStageVictoryShown = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...createDefaultState(), ...parsed };
+        }
+      } catch (e) {
+        state = createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getStageProgress(stageId) {
+      if (!state.stageProgress[stageId]) {
+        state.stageProgress[stageId] = {
+          gridLetters: {},
+          solvedWordIds: [],
+          elapsedSeconds: 0,
+          usedPowerup: false
+        };
+      }
+      return state.stageProgress[stageId];
+    }
+
+    function setAvatarSpeech(type) {
+      const list = AVATAR_QUOTES[type] || AVATAR_QUOTES.start;
+      const quote = list[Math.floor(Math.random() * list.length)];
+      const el = document.getElementById('avatar-speech-text');
+      if (el) el.textContent = quote;
+    }
+
+    /**
+     * =========================================================================
+     * 5. CONSTRUÇÃO E RENDERIZAÇÃO DA GRADE E DICAS
+     * =========================================================================
+     */
+    function getCurrentStage() {
+      return STAGES[state.currentStageIndex];
+    }
+
+    function buildStageGridData(stage) {
+      const map = {};
+      stage.words.forEach(w => {
+        for (let i = 0; i < w.word.length; i++) {
+          const r = w.dir === 'H' ? w.row : w.row + i;
+          const c = w.dir === 'H' ? w.col + i : w.col;
+          const key = `${r},${c}`;
+          if (!map[key]) {
+            map[key] = { row: r, col: c, expected: w.word[i], number: null, wordIds: [] };
+          }
+          map[key].wordIds.push(w.id);
+        }
+      });
+
+      let clueNum = 1;
+      for (let r = 0; r < stage.rows; r++) {
+        for (let c = 0; c < stage.cols; c++) {
+          const startingWords = stage.words.filter(w => w.row === r && w.col === c);
+          if (startingWords.length > 0) {
+            map[`${r},${c}`].number = clueNum;
+            startingWords.forEach(w => { w.number = clueNum; });
+            clueNum++;
+          }
+        }
+      }
+      return map;
+    }
+
+    function loadStage(index) {
+      state.currentStageIndex = index;
+      const stage = getCurrentStage();
+      const prog = getStageProgress(stage.id);
+      currentGridMap = buildStageGridData(stage);
+      isStageVictoryShown = state.completedStages.includes(stage.id);
+
+      document.getElementById('grid-stage-title').textContent = `${stage.icon} ${stage.name}`;
+      setAvatarSpeech('start');
+
+      renderStageSelector();
+      renderGrid();
+      renderClues();
+      updateHeaderUI();
+      updateStageProgressUI();
+      updateTimerDisplay();
+
+      const firstUnsolved = stage.words.find(w => !prog.solvedWordIds.includes(w.id)) || stage.words[0];
+      selectWord(firstUnsolved.id, false);
+
+      startTimer();
+      saveState();
+    }
+
+    function renderStageSelector() {
+      const container = document.getElementById('stage-selector');
+      container.innerHTML = '';
+
+      STAGES.forEach((st, idx) => {
+        const isCurrent = idx === state.currentStageIndex;
+        const isCompleted = state.completedStages.includes(st.id);
+
+        const btn = document.createElement('button');
+        btn.className = `btn-comic px-3.5 py-2 rounded-xl font-black text-xs sm:text-sm flex items-center gap-2 transition ${
+          isCurrent
+            ? 'bg-[#D90000] text-white'
+            : isCompleted
+              ? 'bg-[#DCFCE7] text-[#14532D] hover:bg-[#BBF7D0]'
+              : 'bg-[#F1F3F5] text-[#1A1A1A] hover:bg-white'
+        }`;
+
+        btn.innerHTML = `
+          <span>${st.icon}</span>
+          <span>Fase ${idx + 1}: ${st.name}</span>
+          ${isCompleted ? '<span class="bg-[#16A34A] text-white text-[10px] px-1.5 py-0.5 rounded-md border border-[#1A1A1A]">✔</span>' : ''}
+        `;
+        btn.addEventListener('click', () => {
+          SoundFX.select();
+          loadStage(idx);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const stage = getCurrentStage();
+      const prog = getStageProgress(stage.id);
+      const gridEl = document.getElementById('crossword-grid');
+      gridEl.style.gridTemplateColumns = `repeat(${stage.cols}, minmax(0, 1fr))`;
+      gridEl.innerHTML = '';
+
+      for (let r = 0; r < stage.rows; r++) {
+        for (let c = 0; c < stage.cols; c++) {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'cell-wrapper';
+
+          const key = `${r},${c}`;
+          const cellData = currentGridMap[key];
+
+          if (!cellData) {
+            const block = document.createElement('div');
+            block.className = 'cell-block';
+            wrapper.appendChild(block);
+          } else {
+            const cellEl = document.createElement('div');
+            cellEl.className = 'cell-letter';
+            cellEl.dataset.row = r;
+            cellEl.dataset.col = c;
+            cellEl.id = `cell-${r}-${c}`;
+
+            if (cellData.number !== null) {
+              const numSpan = document.createElement('span');
+              numSpan.className = 'cell-number';
+              numSpan.textContent = cellData.number;
+              cellEl.appendChild(numSpan);
+            }
+
+            const letterSpan = document.createElement('span');
+            letterSpan.className = 'letter-char';
+            letterSpan.textContent = prog.gridLetters[key] || '';
+            cellEl.appendChild(letterSpan);
+
+            if (isCellSolved(r, c)) {
+              cellEl.classList.add('cell-solved');
+            }
+
+            cellEl.addEventListener('click', () => handleCellClick(r, c));
+            wrapper.appendChild(cellEl);
+          }
+
+          gridEl.appendChild(wrapper);
+        }
+      }
+    }
+
+    function renderClues() {
+      const stage = getCurrentStage();
+      const prog = getStageProgress(stage.id);
+      const hList = document.getElementById('clues-horizontal');
+      const vList = document.getElementById('clues-vertical');
+      hList.innerHTML = '';
+      vList.innerHTML = '';
+
+      const sortedWords = [...stage.words].sort((a, b) => a.number - b.number);
+
+      sortedWords.forEach(w => {
+        const isSolved = prog.solvedWordIds.includes(w.id);
+        const li = document.createElement('li');
+        li.id = `clue-item-${w.id}`;
+        li.className = `p-2.5 rounded-xl cursor-pointer text-xs sm:text-sm font-extrabold border-2 transition flex items-start gap-2.5 ${
+          isSolved
+            ? 'bg-[#DCFCE7] border-[#16A34A] text-[#14532D] line-through opacity-85'
+            : 'bg-[#F1F3F5] border-[#1A1A1A] hover:bg-[#FEE2E2] text-[#1A1A1A]'
+        }`;
+
+        li.innerHTML = `
+          <span class="shrink-0 w-6 h-6 rounded-lg flex items-center justify-center font-black text-xs border-2 border-[#1A1A1A] ${
+            isSolved ? 'bg-[#16A34A] text-white' : 'bg-[#1A1A1A] text-white'
+          }" style="text-decoration: none;">
+            ${isSolved ? '✓' : w.number}
+          </span>
+          <span class="leading-snug flex-1">${w.clue} <span class="text-[11px] font-black text-[#D90000]">(${w.word.length})</span></span>
+        `;
+
+        li.addEventListener('click', () => {
+          SoundFX.select();
+          selectWord(w.id, true);
+        });
+
+        if (w.dir === 'H') hList.appendChild(li);
+        else vList.appendChild(li);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 6. INTERAÇÃO, SELEÇÃO E NAVEGAÇÃO NA GRADE
+     * =========================================================================
+     */
+    function isCellSolved(r, c) {
+      const stage = getCurrentStage();
+      const prog = getStageProgress(stage.id);
+      const cell = currentGridMap[`${r},${c}`];
+      if (!cell) return false;
+      return cell.wordIds.some(id => prog.solvedWordIds.includes(id));
+    }
+
+    function getWordById(wordId) {
+      return getCurrentStage().words.find(w => w.id === wordId);
+    }
+
+    function getWordCells(wordObj) {
+      const cells = [];
+      for (let i = 0; i < wordObj.word.length; i++) {
+        const r = wordObj.dir === 'H' ? wordObj.row : wordObj.row + i;
+        const c = wordObj.dir === 'H' ? wordObj.col + i : wordObj.col;
+        cells.push({ row: r, col: c });
+      }
+      return cells;
+    }
+
+    function handleCellClick(r, c) {
+      const cell = currentGridMap[`${r},${c}`];
+      if (!cell) return;
+      SoundFX.select();
+
+      const wordsInCell = cell.wordIds.map(id => getWordById(id));
+      const hasH = wordsInCell.find(w => w.dir === 'H');
+      const hasV = wordsInCell.find(w => w.dir === 'V');
+
+      if (activeCell && activeCell.row === r && activeCell.col === c) {
+        if (hasH && hasV) {
+          activeDir = activeDir === 'H' ? 'V' : 'H';
+        }
+      } else {
+        if (activeDir === 'H' && !hasH && hasV) activeDir = 'V';
+        else if (activeDir === 'V' && !hasV && hasH) activeDir = 'H';
+      }
+
+      const chosenWord = wordsInCell.find(w => w.dir === activeDir) || wordsInCell[0];
+      activeDir = chosenWord.dir;
+      activeWordId = chosenWord.id;
+      activeCell = { row: r, col: c };
+
+      updateSelectionVisuals();
+      focusMobileInput();
+    }
+
+    function selectWord(wordId, shouldFocusInput = true) {
+      const wordObj = getWordById(wordId);
+      if (!wordObj) return;
+      const prog = getStageProgress(getCurrentStage().id);
+
+      activeWordId = wordObj.id;
+      activeDir = wordObj.dir;
+
+      const cells = getWordCells(wordObj);
+      const firstEmpty = cells.find(pos => !prog.gridLetters[`${pos.row},${pos.col}`]);
+      activeCell = firstEmpty || cells[0];
+
+      updateSelectionVisuals();
+      if (shouldFocusInput) focusMobileInput();
+    }
+
+    function toggleDirection() {
+      if (!activeCell) return;
+      const cell = currentGridMap[`${activeCell.row},${activeCell.col}`];
+      if (!cell) return;
+      const wordsInCell = cell.wordIds.map(id => getWordById(id));
+      if (wordsInCell.length > 1) {
+        activeDir = activeDir === 'H' ? 'V' : 'H';
+        const chosen = wordsInCell.find(w => w.dir === activeDir) || wordsInCell[0];
+        activeWordId = chosen.id;
+        SoundFX.select();
+        updateSelectionVisuals();
+      }
+      focusMobileInput();
+    }
+
+    function updateSelectionVisuals() {
+      document.querySelectorAll('.cell-letter').forEach(el => {
+        el.classList.remove('cell-word-active', 'cell-focused');
+      });
+
+      document.querySelectorAll('#clues-horizontal li, #clues-vertical li').forEach(li => {
+        li.classList.remove('bg-[#FEE2E2]', 'border-[#D90000]', 'shadow-[3px_3px_0_#D90000]');
+      });
+
+      const wordObj = getWordById(activeWordId);
+      if (!wordObj) return;
+
+      getWordCells(wordObj).forEach(pos => {
+        const el = document.getElementById(`cell-${pos.row}-${pos.col}`);
+        if (el) el.classList.add('cell-word-active');
+      });
+
+      if (activeCell) {
+        const focusedEl = document.getElementById(`cell-${activeCell.row}-${activeCell.col}`);
+        if (focusedEl) focusedEl.classList.add('cell-focused');
+      }
+
+      document.getElementById('active-clue-badge').textContent = `${wordObj.number} ${wordObj.dir === 'H' ? '→' : '↓'}`;
+      document.getElementById('active-clue-text').textContent = wordObj.clue;
+
+      const clueLi = document.getElementById(`clue-item-${wordObj.id}`);
+      if (clueLi) {
+        clueLi.classList.add('bg-[#FEE2E2]', 'border-[#D90000]', 'shadow-[3px_3px_0_#D90000]');
+        clueLi.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function focusMobileInput() {
+      const input = document.getElementById('mobile-hidden-input');
+      input.value = '';
+      input.focus({ preventScroll: true });
+    }
+
+    function normalizeLetter(char) {
+      if (!char) return '';
+      const clean = char.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+      return /^[A-Z]$/.test(clean) ? clean : '';
+    }
+
+    function handleLetterInput(rawChar) {
+      if (!activeCell || !activeWordId) return;
+      const letter = normalizeLetter(rawChar);
+      if (!letter) return;
+
+      const stage = getCurrentStage();
+      const prog = getStageProgress(stage.id);
+      const { row, col } = activeCell;
+      const key = `${row},${col}`;
+
+      if (!isCellSolved(row, col)) {
+        prog.gridLetters[key] = letter;
+        const cellEl = document.getElementById(`cell-${row}-${col}`);
+        if (cellEl) {
+          cellEl.querySelector('.letter-char').textContent = letter;
+          cellEl.classList.remove('cell-check-wrong', 'cell-check-correct');
+        }
+        SoundFX.key();
+        saveState();
+
+        checkWordsAtCell(row, col);
+      }
+
+      moveToNextCellInWord(1);
+    }
+
+    function handleBackspace() {
+      if (!activeCell || !activeWordId) return;
+      const stage = getCurrentStage();
+      const prog = getStageProgress(stage.id);
+      const { row, col } = activeCell;
+      const key = `${row},${col}`;
+
+      if (prog.gridLetters[key] && !isCellSolved(row, col)) {
+        delete prog.gridLetters[key];
+        const cellEl = document.getElementById(`cell-${row}-${col}`);
+        if (cellEl) {
+          cellEl.querySelector('.letter-char').textContent = '';
+          cellEl.classList.remove('cell-check-wrong', 'cell-check-correct');
+        }
+        SoundFX.key();
+        saveState();
+      } else {
+        moveToNextCellInWord(-1);
+        const prevKey = `${activeCell.row},${activeCell.col}`;
+        if (prog.gridLetters[prevKey] && !isCellSolved(activeCell.row, activeCell.col)) {
+          delete prog.gridLetters[prevKey];
+          const prevEl = document.getElementById(`cell-${activeCell.row}-${activeCell.col}`);
+          if (prevEl) {
+            prevEl.querySelector('.letter-char').textContent = '';
+            prevEl.classList.remove('cell-check-wrong', 'cell-check-correct');
+          }
+          SoundFX.key();
+          saveState();
+        }
+      }
+    }
+
+    function moveToNextCellInWord(step) {
+      const wordObj = getWordById(activeWordId);
+      if (!wordObj || !activeCell) return;
+      const cells = getWordCells(wordObj);
+      const currentIdx = cells.findIndex(p => p.row === activeCell.row && p.col === activeCell.col);
+      if (currentIdx === -1) return;
+
+      let nextIdx = currentIdx + step;
+      if (step > 0) {
+        while (nextIdx < cells.length && isCellSolved(cells[nextIdx].row, cells[nextIdx].col)) {
+          nextIdx++;
+        }
+      }
+
+      if (nextIdx >= 0 && nextIdx < cells.length) {
+        activeCell = cells[nextIdx];
+        updateSelectionVisuals();
+      }
+    }
+
+    function handleArrowKey(key) {
+      if (!activeCell) return;
+      const stage = getCurrentStage();
+      let { row, col } = activeCell;
+      let dr = 0, dc = 0;
+
+      if (key === 'ArrowUp') dr = -1;
+      else if (key === 'ArrowDown') dr = 1;
+      else if (key === 'ArrowLeft') dc = -1;
+      else if (key === 'ArrowRight') dc = 1;
+
+      let nr = row + dr;
+      let nc = col + dc;
+      while (nr >= 0 && nr < stage.rows && nc >= 0 && nc < stage.cols) {
+        if (currentGridMap[`${nr},${nc}`]) {
+          activeCell = { row: nr, col: nc };
+          const cell = currentGridMap[`${nr},${nc}`];
+          const wordsInCell = cell.wordIds.map(id => getWordById(id));
+          const preferredDir = (dr !== 0) ? 'V' : 'H';
+          const match = wordsInCell.find(w => w.dir === preferredDir) || wordsInCell.find(w => w.dir === activeDir) || wordsInCell[0];
+          activeDir = match.dir;
+          activeWordId = match.id;
+          SoundFX.select();
+          updateSelectionVisuals();
+          return;
+        }
+        nr += dr;
+        nc += dc;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. VALIDAÇÃO DE PALAVRAS, COMBO, XP, MOEDAS E VITÓRIA
+     * =========================================================================
+     */
+    function checkWordsAtCell(r, c, viaRevealPowerup = false) {
+      const cell = currentGridMap[`${r},${c}`];
+      if (!cell) return;
+      const stage = getCurrentStage();
+      const prog = getStageProgress(stage.id);
+
+      let anySolvedNow = false;
+
+      cell.wordIds.forEach(wId => {
+        if (prog.solvedWordIds.includes(wId)) return;
+        const wordObj = getWordById(wId);
+        const cells = getWordCells(wordObj);
+
+        const userWord = cells.map(p => prog.gridLetters[`${p.row},${p.col}`] || '').join('');
+        if (userWord.length < wordObj.word.length) return;
+
+        if (userWord === wordObj.word) {
+          completeWord(wordObj, viaRevealPowerup);
+          anySolvedNow = true;
+        } else {
+          if (!viaRevealPowerup) {
+            SoundFX.error();
+            state.combo = 0;
+            setAvatarSpeech('error');
+            updateHeaderUI();
+            cells.forEach(p => {
+              const el = document.getElementById(`cell-${p.row}-${p.col}`);
+              if (el && !isCellSolved(p.row, p.col)) {
+                el.classList.remove('animate-shake');
+                void el.offsetWidth;
+                el.classList.add('animate-shake');
+              }
+            });
+          }
+        }
+      });
+
+      if (anySolvedNow) {
+        checkStageCompletion();
+      }
+    }
+
+    function completeWord(wordObj, viaRevealPowerup = false) {
+      const stage = getCurrentStage();
+      const prog = getStageProgress(stage.id);
+      if (prog.solvedWordIds.includes(wordObj.id)) return;
+
+      prog.solvedWordIds.push(wordObj.id);
+
+      if (viaRevealPowerup) {
+        state.combo = 0;
+      } else {
+        state.combo += 1;
+      }
+
+      const multiplier = Math.max(1, state.combo);
+      const xpGain = viaRevealPowerup ? 10 : (20 * multiplier);
+      const coinsGain = viaRevealPowerup ? 0 : (10 + (multiplier > 1 ? (multiplier - 1) * 3 : 0));
+
+      addXP(xpGain);
+      addCoins(coinsGain);
+      SoundFX.wordComplete();
+      setAvatarSpeech('success');
+
+      const cells = getWordCells(wordObj);
+      cells.forEach((p, idx) => {
+        const el = document.getElementById(`cell-${p.row}-${p.col}`);
+        if (el) {
+          el.classList.remove('cell-check-wrong', 'cell-check-correct');
+          el.classList.add('cell-solved');
+          el.style.animationDelay = `${idx * 55}ms`;
+          el.classList.remove('animate-wave');
+          void el.offsetWidth;
+          el.classList.add('animate-wave');
+          setTimeout(() => {
+            el.style.animationDelay = '';
+            el.classList.remove('animate-wave');
+          }, 700 + idx * 55);
+        }
+      });
+
+      if (!viaRevealPowerup) {
+        showToast(
+          `Palavra Correta! ${multiplier > 1 ? `🔥 Combo x${multiplier}` : '✨'}`,
+          `+${xpGain} XP  •  +${coinsGain} 🪙`,
+          'green'
+        );
+      }
+
+      unlockAchievement('first_word');
+      if (state.combo >= 3) unlockAchievement('combo_3');
+
+      renderClues();
+      updateHeaderUI();
+      updateStageProgressUI();
+      updateSelectionVisuals();
+      saveState();
+    }
+
+    function checkStageCompletion() {
+      const stage = getCurrentStage();
+      const prog = getStageProgress(stage.id);
+
+      if (prog.solvedWordIds.length === stage.words.length && !isStageVictoryShown) {
+        isStageVictoryShown = true;
+        stopTimer();
+
+        const isFirstCompletion = !state.completedStages.includes(stage.id);
+        if (isFirstCompletion) {
+          state.completedStages.push(stage.id);
+        }
+
+        const speedBonus = Math.max(20, Math.min(150, Math.round(165 - prog.elapsedSeconds * 0.5)));
+        const stageXp = (isFirstCompletion ? 100 : 40) + speedBonus;
+        const stageCoins = isFirstCompletion ? 50 : 20;
+
+        addXP(stageXp);
+        addCoins(stageCoins);
+
+        if (!prog.usedPowerup) unlockAchievement('no_hints');
+        if (prog.elapsedSeconds < 120) unlockAchievement('speed_runner');
+        if (state.completedStages.length === STAGES.length) unlockAchievement('master_all');
+
+        renderStageSelector();
+        updateHeaderUI();
+        saveState();
+
+        setTimeout(() => {
+          SoundFX.victory();
+          launchConfetti();
+          openVictoryModal(stage.name, stageXp, stageCoins, prog.elapsedSeconds, speedBonus);
+        }, 500);
+      }
+    }
+
+    function addXP(amount) {
+      if (amount <= 0) return;
+      const oldLevel = getLevelInfo(state.xp).level;
+      state.xp += amount;
+      const newLevelInfo = getLevelInfo(state.xp);
+      if (newLevelInfo.level > oldLevel) {
+        showToast(`Promoção T&D: Nível ${newLevelInfo.level}! 🎉`, `Novo cargo: ${newLevelInfo.title}`, 'red');
+      }
+    }
+
+    function addCoins(amount) {
+      if (amount <= 0) return;
+      state.coins += amount;
+      if (state.coins >= 100) {
+        unlockAchievement('rich_player');
+      }
+    }
+
+    function getLevelInfo(xp) {
+      let current = LEVELS[0];
+      let next = LEVELS[1];
+      for (let i = 0; i < LEVELS.length; i++) {
+        if (xp >= LEVELS[i].minXp) {
+          current = LEVELS[i];
+          next = LEVELS[i + 1] || null;
+        }
+      }
+      return { ...current, next };
+    }
+
+    /**
+     * =========================================================================
+     * 8. POWER-UPS DE CONSULTORIA
+     * =========================================================================
+     */
+    function useRevealLetter() {
+      const COST = 15;
+      if (!activeWordId) return;
+      if (state.coins < COST) {
+        SoundFX.error();
+        showToast('Moedas Insuficientes', `Você precisa de ${COST} moedas para Revelar Letra.`, 'dark');
+        return;
+      }
+
+      const stage = getCurrentStage();
+      const prog = getStageProgress(stage.id);
+      const wordObj = getWordById(activeWordId);
+      if (prog.solvedWordIds.includes(wordObj.id)) {
+        showToast('Palavra já resolvida!', 'Selecione outra palavra para usar o Power-up.', 'dark');
+        return;
+      }
+
+      let target = activeCell;
+      const isTargetValid = target && !isCellSolved(target.row, target.col) &&
+        prog.gridLetters[`${target.row},${target.col}`] !== currentGridMap[`${target.row},${target.col}`].expected;
+
+      if (!isTargetValid) {
+        const cells = getWordCells(wordObj);
+        target = cells.find(p => !isCellSolved(p.row, p.col) && prog.gridLetters[`${p.row},${p.col}`] !== currentGridMap[`${p.row},${p.col}`].expected);
+      }
+
+      if (!target) return;
+
+      state.coins -= COST;
+      prog.usedPowerup = true;
+
+      const key = `${target.row},${target.col}`;
+      const expectedLetter = currentGridMap[key].expected;
+      prog.gridLetters[key] = expectedLetter;
+
+      const el = document.getElementById(`cell-${target.row}-${target.col}`);
+      if (el) {
+        el.querySelector('.letter-char').textContent = expectedLetter;
+        el.classList.add('cell-check-correct');
+        setTimeout(() => el.classList.remove('cell-check-correct'), 1000);
+      }
+
+      SoundFX.powerup();
+      updateHeaderUI();
+      saveState();
+
+      checkWordsAtCell(target.row, target.col, false);
+      moveToNextCellInWord(1);
+    }
+
+    function useCheckWord() {
+      const COST = 10;
+      if (!activeWordId) return;
+      if (state.coins < COST) {
+        SoundFX.error();
+        showToast('Moedas Insuficientes', `Você precisa de ${COST} moedas para Verificar Palavra.`, 'dark');
+        return;
+      }
+
+      const stage = getCurrentStage();
+      const prog = getStageProgress(stage.id);
+      const wordObj = getWordById(activeWordId);
+      if (prog.solvedWordIds.includes(wordObj.id)) {
+        showToast('Palavra já resolvida!', 'Selecione outra palavra para verificar.', 'dark');
+        return;
+      }
+
+      state.coins -= COST;
+      prog.usedPowerup = true;
+
+      const cells = getWordCells(wordObj);
+      let hasWrong = false;
+      let filledCount = 0;
+
+      cells.forEach(p => {
+        const key = `${p.row},${p.col}`;
+        const userLetter = prog.gridLetters[key];
+        const expected = currentGridMap[key].expected;
+        const el = document.getElementById(`cell-${p.row}-${p.col}`);
+        if (!el || isCellSolved(p.row, p.col)) return;
+
+        if (userLetter) {
+          filledCount++;
+          if (userLetter === expected) {
+            el.classList.add('cell-check-correct');
+          } else {
+            el.classList.add('cell-check-wrong', 'animate-shake');
+            hasWrong = true;
+          }
+          setTimeout(() => {
+            el.classList.remove('cell-check-correct', 'cell-check-wrong', 'animate-shake');
+          }, 2200);
+        }
+      });
+
+      if (hasWrong) {
+        state.combo = 0;
+        SoundFX.error();
+        setAvatarSpeech('error');
+        showToast('Verificação Concluída', 'Verdes estão corretas e vermelhas precisam de ajuste.', 'red');
+      } else if (filledCount === 0) {
+        SoundFX.powerup();
+        showToast('Palavra Vazia', 'Digite algumas letras antes de verificar!', 'dark');
+      } else {
+        SoundFX.powerup();
+        showToast('Tudo certo até aqui!', 'Todas as letras preenchidas estão corretas!', 'green');
+      }
+
+      updateHeaderUI();
+      saveState();
+    }
+
+    function useRevealWord() {
+      const COST = 40;
+      if (!activeWordId) return;
+      if (state.coins < COST) {
+        SoundFX.error();
+        showToast('Moedas Insuficientes', `Você precisa de ${COST} moedas para Revelar Palavra.`, 'dark');
+        return;
+      }
+
+      const stage = getCurrentStage();
+      const prog = getStageProgress(stage.id);
+      const wordObj = getWordById(activeWordId);
+      if (prog.solvedWordIds.includes(wordObj.id)) {
+        showToast('Palavra já resolvida!', 'Selecione outra palavra para revelar.', 'dark');
+        return;
+      }
+
+      state.coins -= COST;
+      prog.usedPowerup = true;
+
+      const cells = getWordCells(wordObj);
+      cells.forEach(p => {
+        const key = `${p.row},${p.col}`;
+        const expected = currentGridMap[key].expected;
+        prog.gridLetters[key] = expected;
+        const el = document.getElementById(`cell-${p.row}-${p.col}`);
+        if (el) {
+          el.querySelector('.letter-char').textContent = expected;
+        }
+      });
+
+      SoundFX.powerup();
+      completeWord(wordObj, true);
+
+      cells.forEach(p => checkWordsAtCell(p.row, p.col, true));
+      checkStageCompletion();
+      updateHeaderUI();
+      saveState();
+    }
+
+    /**
+     * =========================================================================
+     * 9. CONQUISTAS, TOASTS CEL-SHADING, CRONÔMETRO E UI
+     * =========================================================================
+     */
+    function unlockAchievement(achId) {
+      if (state.unlockedAchievements.includes(achId)) return;
+      const ach = ACHIEVEMENTS.find(a => a.id === achId);
+      if (!ach) return;
+
+      state.unlockedAchievements.push(achId);
+      SoundFX.achievement();
+      showToast(`🏆 Conquista: ${ach.title}`, ach.desc, 'yellow');
+      updateHeaderUI();
+      saveState();
+    }
+
+    function showToast(title, message, variant = 'red') {
+      const container = document.getElementById('toast-container');
+      const styles = {
+        red:    'bg-[#D90000] text-white border-[#1A1A1A] shadow-[4px_4px_0_#1A1A1A]',
+        green:  'bg-[#16A34A] text-white border-[#1A1A1A] shadow-[4px_4px_0_#1A1A1A]',
+        dark:   'bg-[#1A1A1A] text-white border-[#D90000] shadow-[4px_4px_0_#D90000]',
+        yellow: 'bg-[#FACC15] text-[#1A1A1A] border-[#1A1A1A] shadow-[4px_4px_0_#1A1A1A]'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `animate-toast pointer-events-auto rounded-xl px-4 py-3 border-[2.5px] ${styles[variant] || styles.red}`;
+      toast.innerHTML = `
+        <p class="font-black text-sm leading-tight uppercase tracking-wide">${title}</p>
+        <p class="text-xs font-bold opacity-95 mt-0.5">${message}</p>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(40px)';
+        setTimeout(() => toast.remove(), 350);
+      }, 3400);
+    }
+
+    function updateHeaderUI() {
+      const lvl = getLevelInfo(state.xp);
+      document.getElementById('player-level-label').textContent = `Nível ${lvl.level} • ${lvl.title}`;
+
+      if (lvl.next) {
+        const range = lvl.next.minXp - lvl.minXp;
+        const progress = Math.min(100, Math.round(((state.xp - lvl.minXp) / range) * 100));
+        document.getElementById('player-xp-text').textContent = `${state.xp} / ${lvl.next.minXp} XP`;
+        document.getElementById('player-xp-bar').style.width = `${progress}%`;
+      } else {
+        document.getElementById('player-xp-text').textContent = `${state.xp} XP (MÁX)`;
+        document.getElementById('player-xp-bar').style.width = '100%';
+      }
+
+      document.getElementById('coins-display').textContent = state.coins;
+      document.getElementById('achievements-count').textContent = `${state.unlockedAchievements.length}/${ACHIEVEMENTS.length}`;
+      document.getElementById('btn-sound').textContent = state.soundEnabled ? '🔊' : '🔇';
+
+      const comboBadge = document.getElementById('combo-badge');
+      if (state.combo >= 2) {
+        comboBadge.classList.remove('hidden');
+        comboBadge.classList.add('flex');
+        document.getElementById('combo-text').textContent = `Combo x${state.combo}`;
+      } else {
+        comboBadge.classList.add('hidden');
+        comboBadge.classList.remove('flex');
+      }
+    }
+
+    function updateStageProgressUI() {
+      const stage = getCurrentStage();
+      const prog = getStageProgress(stage.id);
+      const solved = prog.solvedWordIds.length;
+      const total = stage.words.length;
+      const pct = Math.round((solved / total) * 100);
+
+      document.getElementById('stage-progress-text').textContent = `${solved} / ${total} palavras`;
+      document.getElementById('stage-progress-bar').style.width = `${pct}%`;
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+      const secs = String(totalSeconds % 60).padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
+    function updateTimerDisplay() {
+      const prog = getStageProgress(getCurrentStage().id);
+      document.getElementById('timer-display').textContent = formatTime(prog.elapsedSeconds);
+    }
+
+    function startTimer() {
+      stopTimer();
+      const stage = getCurrentStage();
+      if (state.completedStages.includes(stage.id)) return;
+
+      timerInterval = setInterval(() => {
+        const prog = getStageProgress(getCurrentStage().id);
+        if (prog.solvedWordIds.length < getCurrentStage().words.length) {
+          prog.elapsedSeconds += 1;
+          updateTimerDisplay();
+          if (prog.elapsedSeconds % 5 === 0) saveState();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 10. MODAIS E CONFETES NAS CORES OFICIAIS IKESAKI
+     * =========================================================================
+     */
+    function openVictoryModal(stageName, xpGain, coinsGain, seconds, speedBonus) {
+      document.getElementById('victory-stage-name').textContent = stageName;
+      document.getElementById('victory-xp').textContent = `+${xpGain} XP`;
+      document.getElementById('victory-coins').textContent = `+${coinsGain} 🪙`;
+      document.getElementById('victory-time').textContent = formatTime(seconds);
+      document.getElementById('victory-speed-bonus').textContent = `+${speedBonus} XP`;
+
+      const nextBtn = document.getElementById('btn-victory-next');
+      if (state.currentStageIndex < STAGES.length - 1) {
+        nextBtn.textContent = 'Próximo Mundo →';
+      } else {
+        nextBtn.textContent = 'Rejogar Fase 1 ↺';
+      }
+
+      const modal = document.getElementById('victory-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVictoryModal() {
+      const modal = document.getElementById('victory-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openAchievementsModal() {
+      const list = document.getElementById('achievements-list');
+      list.innerHTML = '';
+
+      ACHIEVEMENTS.forEach(ach => {
+        const unlocked = state.unlockedAchievements.includes(ach.id);
+        const card = document.createElement('div');
+        card.className = `p-3.5 rounded-2xl border-[2.5px] flex items-center gap-3.5 transition ${
+          unlocked
+            ? 'bg-[#FFF5F5] border-[#1A1A1A] shadow-[3px_3px_0_#D90000]'
+            : 'bg-[#F1F3F5] border-[#CBD5E1] opacity-60 grayscale'
+        }`;
+        card.innerHTML = `
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0 border-2 border-[#1A1A1A] ${
+            unlocked ? 'bg-[#FACC15]' : 'bg-white'
+          }">
+            ${ach.icon}
+          </div>
+          <div class="flex-1">
+            <h4 class="font-black text-sm text-[#1A1A1A] flex flex-wrap items-center gap-2 uppercase">
+              ${ach.title}
+              ${unlocked ? '<span class="text-[10px] bg-[#16A34A] text-white px-2 py-0.5 rounded-md border border-[#1A1A1A]">Desbloqueada</span>' : ''}
+            </h4>
+            <p class="text-xs font-bold text-[#333333] mt-0.5">${ach.desc}</p>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      const modal = document.getElementById('achievements-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAchievementsModal() {
+      const modal = document.getElementById('achievements-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      // Cores oficiais Ikesaki + Amarelo Lâmpada
+      const colors = ['#D90000', '#1A1A1A', '#FFFFFF', '#FACC15'];
+      const particles = Array.from({ length: 140 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.6,
+        w: Math.random() * 11 + 6,
+        h: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4.5,
+        vy: Math.random() * 4 + 3,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 11
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          p.vy += 0.04;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.strokeStyle = '#1A1A1A';
+          ctx.lineWidth = 1.2;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        frame++;
+        if (frame < 195) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+
+    /**
+     * =========================================================================
+     * 11. EVENT LISTENERS E INICIALIZAÇÃO
+     * =========================================================================
+     */
+    function bindEvents() {
+      document.addEventListener('keydown', e => {
+        if (!document.getElementById('victory-modal').classList.contains('hidden')) return;
+        if (!document.getElementById('achievements-modal').classList.contains('hidden')) return;
+        if (!document.getElementById('reset-modal').classList.contains('hidden')) return;
+
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        if (e.key === 'Backspace') {
+          e.preventDefault();
+          handleBackspace();
+        } else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+          e.preventDefault();
+          handleArrowKey(e.key);
+        } else if (e.key === ' ' || e.key === 'Tab') {
+          e.preventDefault();
+          toggleDirection();
+        } else if (e.key.length === 1) {
+          const normalized = normalizeLetter(e.key);
+          if (normalized) {
+            e.preventDefault();
+            handleLetterInput(normalized);
+          }
+        }
+      });
+
+      const hiddenInput = document.getElementById('mobile-hidden-input');
+      hiddenInput.addEventListener('input', e => {
+        const val = e.target.value;
+        if (val) {
+          const lastChar = val.slice(-1);
+          handleLetterInput(lastChar);
+          e.target.value = '';
+        }
+      });
+
+      document.getElementById('btn-toggle-dir').addEventListener('click', toggleDirection);
+      document.getElementById('pu-reveal-letter').addEventListener('click', useRevealLetter);
+      document.getElementById('pu-check-word').addEventListener('click', useCheckWord);
+      document.getElementById('pu-reveal-word').addEventListener('click', useRevealWord);
+
+      document.getElementById('btn-sound').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        if (state.soundEnabled) SoundFX.select();
+        updateHeaderUI();
+        saveState();
+      });
+
+      document.getElementById('btn-achievements').addEventListener('click', () => {
+        SoundFX.select();
+        openAchievementsModal();
+      });
+      document.getElementById('btn-close-achievements').addEventListener('click', closeAchievementsModal);
+      document.getElementById('achievements-modal').addEventListener('click', e => {
+        if (e.target.id === 'achievements-modal') closeAchievementsModal();
+      });
+
+      document.getElementById('btn-victory-close').addEventListener('click', closeVictoryModal);
+      document.getElementById('btn-victory-next').addEventListener('click', () => {
+        closeVictoryModal();
+        const nextIdx = (state.currentStageIndex + 1) % STAGES.length;
+        loadStage(nextIdx);
+      });
+
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('btn-reset-open').addEventListener('click', () => {
+        SoundFX.select();
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+      document.getElementById('btn-reset-cancel').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      });
+      document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+        stopTimer();
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state = createDefaultState();
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+        loadStage(0);
+        showToast('Progresso Reiniciado', 'Boa sorte na nova jornada T&D Ikesaki!', 'dark');
+      });
+
+      window.addEventListener('resize', () => {
+        const canvas = document.getElementById('confetti-canvas');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      bindEvents();
+      loadStage(state.currentStageIndex);
+    });
+  </script>
+</body>
+</html>
